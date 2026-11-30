@@ -47,6 +47,7 @@ function deleteTask(id: number) {
               type="checkbox"
               checked={task.completed}
               onChange={() => toggleTask(task.id)}
+              className="cursor-pointer size-4"
             />
             <span className={task.completed ? "text-gray-400 line-through" : ""}>
               {task.title}
