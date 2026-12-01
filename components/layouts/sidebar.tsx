@@ -5,10 +5,10 @@ import { usePathname } from "next/navigation";
 
 const navLinks = [
     { label: "Dashboard", href: "/" },
+    { label: "Tasks", href: "/tasks" },
     { label: "Profile", href: "/profile" },
     { label: "Settings", href: "/settings" },
 ];
-
 export default function Sidebar() {
     const pathname = usePathname();
     return (
