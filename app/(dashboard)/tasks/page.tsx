@@ -14,7 +14,6 @@ export default function TasksPage() {
   const [filter, setFilter] = useState<Filter>("all");
   const [isLoaded, setIsLoaded] = useState(false);
 
-  // Load saved tasks from the browser
   useEffect(() => {
     const savedTasks = localStorage.getItem("dashboard-tasks");
 
@@ -29,7 +28,6 @@ export default function TasksPage() {
     setIsLoaded(true);
   }, []);
 
-  // Save tasks whenever they change
   useEffect(() => {
     if (isLoaded) {
       localStorage.setItem("dashboard-tasks", JSON.stringify(tasks));
@@ -97,7 +95,6 @@ export default function TasksPage() {
   return (
     <div className="min-h-screen space-y-7 bg-gray-50 p-5 sm:p-8">
 
-      {/* Heading */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <p className="text-sm font-medium text-blue-600">
@@ -119,7 +116,6 @@ export default function TasksPage() {
         </div>
       </div>
 
-      {/* Statistics */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <StatCard
           label="Total Tasks"
@@ -141,7 +137,6 @@ export default function TasksPage() {
         />
       </div>
 
-      {/* Progress */}
       <section className="rounded-xl border bg-white p-5 shadow-sm">
         <div className="mb-3 flex items-center justify-between">
           <h3 className="font-semibold text-gray-900">Your progress</h3>
@@ -161,7 +156,6 @@ export default function TasksPage() {
         </p>
       </section>
 
-      {/* Add task */}
       <section className="rounded-xl border bg-white p-5 shadow-sm">
         <h3 className="font-semibold text-gray-900">Create a new task</h3>
         <p className="mt-1 text-sm text-gray-500">
@@ -191,7 +185,6 @@ export default function TasksPage() {
         </form>
       </section>
 
-      {/* Task list */}
       <section className="rounded-xl border bg-white p-5 shadow-sm">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
@@ -211,7 +204,6 @@ export default function TasksPage() {
           />
         </div>
 
-        {/* Filters */}
         <div className="mt-5 flex flex-wrap gap-2">
           {(["all", "pending", "completed"] as Filter[]).map((item) => (
             <button
@@ -228,7 +220,6 @@ export default function TasksPage() {
           ))}
         </div>
 
-        {/* List */}
         <div className="mt-5">
           {filteredTasks.length === 0 ? (
             <div className="rounded-lg border border-dashed py-12 text-center">
