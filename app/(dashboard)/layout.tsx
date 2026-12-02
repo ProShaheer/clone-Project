@@ -8,7 +8,7 @@ export default function DashboardLayout({
   children: ReactNode;
 }) {
   return (
-    <div className="flex min-h-screen">
+    <div className="flex min-h-screen bg-gradient-to-br from-indigo-900 to-purple-600">
       <Sidebar />
       <div className="flex flex-1 flex-col">
         <Header />

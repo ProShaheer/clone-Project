@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 const navLinks = [
     { label: "Dashboard", href: "/" },
     { label: "Tasks", href: "/tasks" },
+    { label: "Users", href: "/users" },
     { label: "Profile", href: "/profile" },
     { label: "Settings", href: "/settings" },
 ];
@@ -25,8 +26,8 @@ export default function Sidebar() {
                             href={link.href}
                             className={
                                 isActive
-                                    ? "rounded-md bg-gray-200 px-3 py-2 font-semibold"
-                                    : "rounded-md px-3 py-2 hover:bg-gray-100"
+                                    ? "rounded-md bg-indigo-200 px-3 py-2 font-semibold"
+                                    : "rounded-md px-3 py-2 hover:bg-green-100"
                             }
                         >
                             {link.label}

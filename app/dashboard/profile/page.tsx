@@ -1,0 +1,1 @@
+<p className="mt-2 text-white">Your profile information will go here.</p>

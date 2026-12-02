@@ -1,0 +1,68 @@
+import type { User } from "@/types/users";
+
+export const users: User[] = [
+  {
+    id: 1,
+    name: "Alice Johnson",
+    email: "alice@example.com",
+    role: "admin",
+    status: "active",
+    joinedAt: "2024-01-15",
+  },
+  {
+    id: 2,
+    name: "Bob Smith",
+    email: "bob@example.com",
+    role: "member",
+    status: "active",
+    joinedAt: "2024-02-20",
+  },
+  {
+    id: 3,
+    name: "Carol Chen",
+    email: "carol@example.com",
+    role: "member",
+    status: "active",
+    joinedAt: "2024-03-10",
+  },
+  {
+    id: 4,
+    name: "David Wilson",
+    email: "david@example.com",
+    role: "admin",
+    status: "inactive",
+    joinedAt: "2024-01-05",
+  },
+  {
+    id: 5,
+    name: "Emma Davis",
+    email: "emma@example.com",
+    role: "member",
+    status: "active",
+    joinedAt: "2024-04-25",
+  },
+  {
+    id: 6,
+    name: "Frank Miller",
+    email: "frank@example.com",
+    role: "member",
+    status: "inactive",
+    joinedAt: "2023-12-12",
+  },
+  {
+    id: 7,
+    name: "Grace Taylor",
+    email: "grace@example.com",
+    role: "admin",
+    status: "active",
+    joinedAt: "2024-05-08",
+  },
+  {
+    id: 8,
+    name: "Hank Moore",
+    email: "hank@example.com",
+    role: "member",
+    status: "active",
+    joinedAt: "2024-06-18",
+  },
+];

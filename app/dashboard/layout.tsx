@@ -1,0 +1,1 @@
+<div className="flex min-h-screen bg-gradient-to-br from-indigo-800 to-purple-600">

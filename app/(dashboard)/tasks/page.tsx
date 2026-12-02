@@ -93,23 +93,23 @@ export default function TasksPage() {
   }
 
   return (
-    <div className="min-h-screen space-y-7 bg-gray-50 p-5 sm:p-8">
+    <div className="min-h-screen space-y-7 bg-indigo-50 p-5 sm:p-8">
 
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <p className="text-sm font-medium text-blue-600">
+          <p className="text-sm font-medium text-slate-500">
             WORKSPACE / TASK MANAGEMENT
           </p>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight text-gray-900">
+          <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">
             My Tasks
           </h2>
-          <p className="mt-2 text-sm text-gray-500">
+          <p className="mt-2 text-sm text-slate-400">
             Organize your work and keep track of your progress.
           </p>
         </div>
 
-        <div className="rounded-xl border bg-white px-4 py-3 text-sm text-gray-600 shadow-sm">
-          <span className="font-semibold text-gray-900">
+        <div className="rounded-xl border bg-white px-4 py-3 text-sm text-slate-500 shadow-sm">
+          <span className="font-semibold text-slate-700">
             {completionRate}%
           </span>{" "}
           completion rate
@@ -121,44 +121,44 @@ export default function TasksPage() {
           label="Total Tasks"
           value={tasks.length}
           description="All your tasks"
-          color="text-gray-900"
+          color="text-slate-600"
         />
         <StatCard
           label="Completed"
           value={completedCount}
           description="Successfully finished"
-          color="text-green-600"
+          color="text-slate-600"
         />
         <StatCard
           label="Pending"
           value={pendingCount}
           description="Still needs attention"
-          color="text-orange-600"
+          color="text-slate-600"
         />
       </div>
 
-      <section className="rounded-xl border bg-white p-5 shadow-sm">
+      <section className="rounded-xl bg-slate-100 border border-slate-200 p-5 shadow-sm">
         <div className="mb-3 flex items-center justify-between">
-          <h3 className="font-semibold text-gray-900">Your progress</h3>
-          <span className="text-sm font-semibold text-blue-600">
+          <h3 className="font-semibold text-slate-600">Your progress</h3>
+          <span className="text-sm font-semibold text-slate-400">
             {completionRate}%
           </span>
         </div>
 
-        <div className="h-3 overflow-hidden rounded-full bg-gray-100">
+        <div className="h-3 overflow-hidden rounded-full bg-slate-200">
           <div
-            className="h-full rounded-full bg-blue-600 transition-all"
+            className="h-full rounded-full bg-slate-300 transition-all"
             style={{ width: `${completionRate}%` }}
           />
         </div>
-        <p className="mt-3 text-xs text-gray-500">
+        <p className="mt-3 text-xs text-slate-400">
           {completedCount} out of {tasks.length} tasks completed
         </p>
       </section>
 
-      <section className="rounded-xl border bg-white p-5 shadow-sm">
-        <h3 className="font-semibold text-gray-900">Create a new task</h3>
-        <p className="mt-1 text-sm text-gray-500">
+      <section className="mt-6 rounded-xl bg-slate-100 border border-slate-200 p-5 shadow-sm">
+        <h3 className="font-semibold text-slate-600">Create a new task</h3>
+        <p className="mt-1 text-sm text-slate-400">
           Add something you want to get done.
         </p>
 

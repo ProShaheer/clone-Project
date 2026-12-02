@@ -1,0 +1,1 @@
+<p className="mt-2 text-white">Your settings will go here.</p>

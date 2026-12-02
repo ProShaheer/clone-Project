@@ -15,7 +15,7 @@ export default function DashboardPage() {
 
 
       <div>
-        <h2 className="text-2xl font-bold text-gray-900">
+        <h2 className="text-2xl font-bold text-indigo-900">
           Dashboard Overview
         </h2>
 
@@ -38,7 +38,7 @@ export default function DashboardPage() {
             Recent Tasks
           </h3>
 
-          <span className="text-sm text-gray-500">
+          <span className="text-sm text-blue-500">
             {tasks.length} tasks
           </span>
         </div>
@@ -76,8 +76,8 @@ export default function DashboardPage() {
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
 
-          <div className="rounded-lg bg-gray-50 p-4">
-            <p className="text-sm text-gray-500">
+          <div className="rounded-lg bg-blue-50 p-4">
+            <p className="text-sm text-blue-500">
               Total Tasks
             </p>
             <h4 className="mt-2 text-2xl font-bold">
@@ -85,8 +85,8 @@ export default function DashboardPage() {
             </h4>
           </div>
 
-          <div className="rounded-lg bg-gray-50 p-4">
-            <p className="text-sm text-gray-500">
+          <div className="rounded-lg bg-blue-50 p-4">
+            <p className="text-sm text-blue-500">
               Completed Tasks
             </p>
             <h4 className="mt-2 text-2xl font-bold text-green-600">
@@ -94,8 +94,8 @@ export default function DashboardPage() {
             </h4>
           </div>
 
-          <div className="rounded-lg bg-gray-50 p-4">
-            <p className="text-sm text-gray-500">
+          <div className="rounded-lg bg-blue-50 p-4">
+            <p className="text-sm text-blue-500">
               Pending Tasks
             </p>
             <h4 className="mt-2 text-2xl font-bold text-orange-600">
@@ -107,11 +107,11 @@ export default function DashboardPage() {
 
         <div className="mt-6">
           <div className="mb-2 flex justify-between text-sm">
-            <span className="font-medium">Completion Rate</span>
-            <span>{completionRate}%</span>
+            <span className="font-medium text-blue-500">Completion Rate</span>
+            <span className="text-blue-500">{completionRate}%</span>
           </div>
 
-          <div className="h-3 overflow-hidden rounded-full bg-gray-100">
+          <div className="h-3 overflow-hidden rounded-full bg-green-100">
             <div
               className="h-full rounded-full bg-green-500 transition-all"
               style={{ width: `${completionRate}%` }}
