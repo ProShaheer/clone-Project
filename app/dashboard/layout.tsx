@@ -1,1 +1,3 @@
-<div className="flex min-h-screen bg-gradient-to-br from-indigo-800 to-purple-600">
+export const instant = false;
+
+export { default } from "../(dashboard)/layout";

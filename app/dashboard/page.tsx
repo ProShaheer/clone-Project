@@ -1,1 +1,1 @@
-<h2 className="text-2xl font-bold text-white">
+export { default } from "../(dashboard)/page";

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import AmbientBackground from "@/components/shared/ambient-background";
 
 export default function UpdatePasswordPage() {
   const [currentPassword, setCurrentPassword] = useState("");
@@ -26,9 +27,10 @@ export default function UpdatePasswordPage() {
   };
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-indigo-800 to-purple-600 p-8 sm:p-12 flex items-center justify-center">
-      <div className="bg-gradient from-white via-gray-50 to-gray-100 rounded-2xl shadow-2xl max-w-md w-full">
-        <h1 className="text-2xl font-bold text-white mb-6 text-center">
+    <main className="relative isolate flex min-h-dvh items-center justify-center overflow-hidden bg-gradient-to-br from-teal-100 via-sky-50 to-cyan-100 p-4 sm:p-8">
+      <AmbientBackground />
+      <div className="relative z-10 w-full max-w-md rounded-2xl border border-white/90 bg-white/85 p-5 shadow-2xl shadow-teal-900/10 backdrop-blur-xl sm:p-8">
+        <h1 className="mb-6 text-center text-2xl font-bold text-slate-900">
           Update Password
         </h1>
 
@@ -63,7 +65,7 @@ export default function UpdatePasswordPage() {
               type="password"
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
-              placeholder••••••••••••••
+              placeholder="Enter your new password"
               className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm shadow-sm focus:ring-slate-200 focus:border-slate-400"
             />
           </div>
@@ -76,7 +78,7 @@ export default function UpdatePasswordPage() {
               type="password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              placeholder••••••••••••••
+              placeholder="Confirm your new password"
               className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm shadow-sm focus:ring-slate-200 focus:border-slate-400"
             />
           </div>

@@ -1,61 +1,81 @@
 "use client";
 
-import { usePathname, useLink } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { clearSession } from "@/lib/dashboard-client-state";
 
 const pageTitles: Record<string, string> = {
   "/": "Dashboard",
+  "/dashboard": "Dashboard",
+  "/dashboard/tasks": "Tasks",
+  "/dashboard/users": "Users",
+  "/dashboard/settings": "Settings",
+  "/dashboard/profile": "Profile",
+  "/tasks": "Tasks",
+  "/users": "Users",
   "/settings": "Settings",
   "/profile": "Profile",
 };
 
-export default function Header() {
+export default function Header({
+  isMobileNavigationOpen,
+  onMobileNavigationToggle,
+}: {
+  isMobileNavigationOpen: boolean;
+  onMobileNavigationToggle: () => void;
+}) {
   const pathname = usePathname();
+  const router = useRouter();
   const title = pageTitles[pathname] ?? "Page";
-  const isAuthPage =
-    pathname === "/signin" ||
-    pathname === "/forgot-password" ||
-    pathname === "/email-verify" ||
-    pathname === "/update-password" ||
-    pathname === "/verify-otp";
 
   return (
-    <header className="flex items-center justify-between border-b px-6 py-4">
-      <h1 className="text-xl font-semibold">{title}</h1>
-      <div className="rounded-full bg-indigo-200 px-3 py-1 text-sm cursor-pointer hover:bg-indigo-300 transition-colors">
-        <a href="/profile" className="text-indigo-700 font-medium">
-          User
-        </a>
+    <header className="flex items-center justify-between gap-3 border-b border-white/70 bg-white/70 px-3 py-3 shadow-sm backdrop-blur-xl sm:px-6 sm:py-4">
+      <div className="flex min-w-0 items-center gap-3">
+        <button
+          type="button"
+          onClick={onMobileNavigationToggle}
+          aria-label={
+            isMobileNavigationOpen ? "Close navigation" : "Open navigation"
+          }
+          aria-expanded={isMobileNavigationOpen}
+          aria-controls="mobile-navigation"
+          className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-slate-700 transition hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 lg:hidden"
+        >
+          {isMobileNavigationOpen ? (
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5">
+              <path
+                d="m6 6 12 12M18 6 6 18"
+                fill="none"
+                stroke="currentColor"
+                strokeLinecap="round"
+                strokeWidth="2"
+              />
+            </svg>
+          ) : (
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5">
+              <path
+                d="M4 6h16M4 12h16M4 18h16"
+                fill="none"
+                stroke="currentColor"
+                strokeLinecap="round"
+                strokeWidth="2"
+              />
+            </svg>
+          )}
+        </button>
+        <h1 className="truncate text-lg font-semibold text-slate-900 sm:text-xl">
+          {title}
+        </h1>
       </div>
-
-      {/* Auth navigation links */}
-      <div className="flex gap-2">
-        {!isAuthPage && (
-          <>
-            <a
-              href="/signin"
-              className="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:text-slate-800 transition-colors"
-            >
-              Sign In
-            </a>
-            <a
-              href="/forgot-password"
-              className="rounded-lg px-3 py-2 text-xs text-slate-500 hover:text-slate-600 transition-colors"
-            >
-              Forgot
-            </a>
-          </>
-        )}
-        {isAuthPage && (
-          <>
-            <a
-              href="/"
-              className="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:text-slate-800 transition-colors"
-            >
-              Dashboard
-            </a>
-          </>
-        )}
-      </div>
+      <button
+        type="button"
+        onClick={() => {
+          clearSession();
+          router.replace("/auth/signin");
+        }}
+        className="min-h-11 shrink-0 rounded-lg bg-slate-900 px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 sm:px-4"
+      >
+        Sign out
+      </button>
     </header>
   );
 }

@@ -1,1 +1,1 @@
-<div className="min-h-screen bg-gradient-to-br from-indigo-800 to-purple-600 p-5 sm:p-8">
+export { default } from "../../(dashboard)/users/page";
