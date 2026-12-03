@@ -79,7 +79,7 @@ export default function ProfilePage() {
         </p>
       )}
 
-      <section className="rounded-2xl border border-white/80 bg-white/85 p-5 shadow-xl shadow-slate-900/5 backdrop-blur sm:p-8">
+      <section className="rounded-2xl border border-teal-200/80 bg-gradient-to-br from-teal-100/75 via-white/85 to-sky-100/75 p-5 shadow-xl shadow-teal-900/5 backdrop-blur sm:p-8">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
           <div className="flex size-16 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-500 to-sky-500 text-xl font-bold text-white shadow-lg shadow-teal-700/20">
             {initials || "U"}

@@ -189,7 +189,7 @@ export default function SettingsPage() {
         </p>
       )}
 
-      <section className="rounded-2xl border border-white/80 bg-white/85 p-4 shadow-xl shadow-slate-900/5 backdrop-blur sm:p-6">
+      <section className="rounded-2xl border border-cyan-200/80 bg-gradient-to-br from-cyan-100/75 via-white/85 to-teal-100/70 p-4 shadow-xl shadow-cyan-900/5 backdrop-blur sm:p-6">
         <h3 className="text-lg font-semibold text-slate-900">Account details</h3>
         <p className="mt-1 text-sm text-slate-500">
           These details are saved in this browser.
@@ -232,63 +232,98 @@ export default function SettingsPage() {
         </form>
       </section>
 
-      <section className="rounded-2xl border border-white/80 bg-white/85 p-4 shadow-xl shadow-slate-900/5 backdrop-blur sm:p-6">
-        <h3 className="text-lg font-semibold text-slate-900">Appearance and notifications</h3>
+      <section className="rounded-2xl border border-indigo-200/80 bg-gradient-to-br from-indigo-100/70 via-white/85 to-sky-100/75 p-4 shadow-xl shadow-indigo-900/5 backdrop-blur sm:p-6">
+        <div className="flex items-start gap-4">
+          <span
+            aria-hidden="true"
+            className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-teal-500 text-white shadow-md shadow-indigo-900/15"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              className="size-5"
+              fill="none"
+              stroke="currentColor"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="1.8"
+            >
+              <path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z" />
+              <path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z" />
+            </svg>
+          </span>
+          <div>
+            <h3 className="text-lg font-semibold text-slate-900">
+              Appearance and notifications
+            </h3>
+            <p className="mt-1 text-sm text-slate-600">
+              Personalize your workspace and choose which updates you receive.
+            </p>
+          </div>
+        </div>
         <form
           key={settingsSnapshot ?? "default-settings"}
           className="mt-5 space-y-6"
           onSubmit={handleSettingsSave}
         >
-          <label className="block text-sm font-medium text-slate-700">
-            Dashboard background
+          <label className="grid gap-3 rounded-xl border border-sky-200/80 bg-white/70 p-4 text-sm font-medium text-slate-700 transition-colors hover:bg-white sm:grid-cols-[minmax(12rem,0.8fr)_minmax(0,1.2fr)] sm:items-center">
+            <span>
+              <span className="block font-semibold text-slate-800">
+                Dashboard background
+              </span>
+              <span className="mt-1 block text-xs font-normal text-slate-500">
+                Choose the look of your workspace.
+              </span>
+            </span>
             <select
               name="theme"
               defaultValue={settings.theme}
-              className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none focus:border-teal-500 sm:max-w-sm"
+              className="w-full rounded-xl border border-teal-200 bg-white/90 px-4 py-3 shadow-sm outline-none transition focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10"
             >
               <option value="slate">Cool slate</option>
               <option value="ocean">Ocean gradient</option>
             </select>
           </label>
 
-          <fieldset className="space-y-4">
-            <legend className="text-sm font-semibold text-slate-800">
+          <fieldset className="space-y-3">
+            <legend className="mb-3 text-sm font-semibold text-slate-800">
               Notification preferences
             </legend>
-            <label className="flex items-start gap-3 text-sm text-slate-700">
-              <input
-                type="checkbox"
-                name="taskReminders"
-                defaultChecked={settings.notifications.taskReminders}
-                className="mt-0.5 size-4 accent-teal-700"
-              />
-              <span>
-                <span className="block font-medium">Task reminders</span>
-                <span className="mt-1 block text-slate-500">
-                  Keep task reminder preference enabled for this browser.
+            <div className="grid gap-3 sm:grid-cols-2">
+              <label className="flex items-start justify-between gap-4 rounded-xl border border-teal-200/80 border-l-4 border-l-teal-400 bg-white/70 p-4 text-sm text-slate-700 transition-colors hover:bg-white">
+                <span>
+                  <span className="block font-medium">Task reminders</span>
+                  <span className="mt-1 block text-slate-500">
+                    Keep task reminder preference enabled for this browser.
+                  </span>
                 </span>
-              </span>
-            </label>
-            <label className="flex items-start gap-3 text-sm text-slate-700">
-              <input
-                type="checkbox"
-                name="productUpdates"
-                defaultChecked={settings.notifications.productUpdates}
-                className="mt-0.5 size-4 accent-teal-700"
-              />
-              <span>
-                <span className="block font-medium">Product updates</span>
-                <span className="mt-1 block text-slate-500">
-                  Keep product update preference enabled for this browser.
+                <input
+                  type="checkbox"
+                  name="taskReminders"
+                  defaultChecked={settings.notifications.taskReminders}
+                  className="mt-1 size-4 shrink-0 accent-teal-700"
+                />
+              </label>
+              <label className="flex items-start justify-between gap-4 rounded-xl border border-sky-200/80 border-l-4 border-l-sky-400 bg-white/70 p-4 text-sm text-slate-700 transition-colors hover:bg-white">
+                <span>
+                  <span className="block font-medium">Product updates</span>
+                  <span className="mt-1 block text-slate-500">
+                    Keep product update preference enabled for this browser.
+                  </span>
                 </span>
-              </span>
-            </label>
+                <input
+                  type="checkbox"
+                  name="productUpdates"
+                  defaultChecked={settings.notifications.productUpdates}
+                  className="mt-1 size-4 shrink-0 accent-teal-700"
+                />
+              </label>
+            </div>
           </fieldset>
 
           <div>
             <button
               type="submit"
-              className="rounded-lg bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-800"
+              className="rounded-lg bg-gradient-to-r from-teal-700 to-cyan-700 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-teal-900/15 transition hover:-translate-y-0.5 hover:from-teal-800 hover:to-cyan-800 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
             >
               Save preferences
             </button>
@@ -306,7 +341,7 @@ export default function SettingsPage() {
             <Link
               key={route.href}
               href={route.href}
-              className="rounded-xl border border-white/80 bg-white/75 p-4 shadow-sm backdrop-blur transition hover:border-teal-300 hover:bg-white hover:shadow-md"
+              className="rounded-xl border border-teal-200/80 bg-gradient-to-br from-teal-100/80 via-white/85 to-cyan-100/70 p-4 shadow-sm backdrop-blur transition hover:border-teal-300 hover:from-teal-100 hover:to-cyan-100 hover:shadow-md"
             >
               <span className="font-semibold text-slate-900">{route.label}</span>
               <span className="mt-1 block text-sm text-slate-500">

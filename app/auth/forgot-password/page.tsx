@@ -1,81 +1,85 @@
 "use client";
 
-import { useState } from "react";
+import Link from "next/link";
+import { useActionState } from "react";
 import AmbientBackground from "@/components/shared/ambient-background";
+import { requestPasswordResetAction } from "@/app/auth/actions";
+import { initialAuthActionState } from "@/lib/auth-action-state";
 
 export default function ForgotPasswordPage() {
-  const [email, setEmail] = useState("");
-  const [sent, setSent] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  const handleSend = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError(null);
-
-    // Simulate sending reset link
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    setSent(true);
-  };
+  const [state, formAction, isPending] = useActionState(
+    requestPasswordResetAction,
+    initialAuthActionState,
+  );
 
   return (
-    <main className="relative isolate flex min-h-dvh items-center justify-center overflow-hidden bg-gradient-to-br from-teal-100 via-sky-50 to-cyan-100 p-4 sm:p-8">
+    <main className="relative isolate flex min-h-dvh items-center justify-center overflow-hidden bg-gradient-to-br from-teal-200 via-sky-100 to-cyan-200 p-4 sm:p-8">
       <AmbientBackground />
-      <div className="relative z-10 w-full max-w-md rounded-2xl border border-white/90 bg-white/85 p-5 shadow-2xl shadow-teal-900/10 backdrop-blur-xl sm:p-8">
-        <h1 className="mb-6 text-center text-2xl font-bold text-slate-900">
-          Forgot Password
+      <section className="relative z-10 w-full max-w-md rounded-3xl border border-teal-200/90 bg-gradient-to-br from-sky-50/95 via-white/90 to-teal-100/80 p-5 shadow-2xl shadow-teal-900/10 backdrop-blur-xl sm:p-8">
+        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-teal-700">
+          Workspace
+        </p>
+        <h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-900">
+          Reset your password
         </h1>
+        <p className="mt-2 text-sm leading-6 text-slate-600">
+          Enter your account email and we&apos;ll send a password reset code.
+        </p>
 
-        {sent && (
-          <div className="bg-blue-100 border border-blue-300 rounded-lg p-6 text-center">
-            <p className="text-2xl font-bold text-blue-600 mb-2">Reset Link Sent</p>
-            <p className="text-blue-500">
-              We've sent a password reset link to {email}. Please check your email.
-            </p>
-            <a href="/signin" className="mt-4 text-slate-500 hover:text-slate-600 font-medium">
-              Back to sign in
-            </a>
-          </div>
-        )}
-
-        {error && (
-          <div className="bg-blue-100 border border-blue-300 rounded-lg p-4 mb-6 text-blue-500">
-            <p className="font-medium text-blue-700">{error}</p>
-          </div>
-        )}
-
-        <form
-          className="space-y-4"
-          onSubmit={handleSend}
-        >
-          <div>
-            <label className="block text-sm font-medium text-slate-500 mb-2">
-              Email address
-            </label>
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@example.com"
-              className="w-full rounded-lg border border-indigo-200 px-4 py-3 text-sm shadow-sm focus:ring-blue-200 focus:border-blue-400"
-            />
-          </div>
-
-          <div>
-            <button
-              type="submit"
-              className="w-full rounded-lg bg-indigo-600 px-6 py-3 text-sm font-medium text-white shadow-sm hover:bg-indigo-500 transition-colors"
-            >
-              Send reset link
-            </button>
-          </div>
-
-          <p className="mt-4 text-center text-slate-400">
-            <a href="/signin" className="text-slate-500 hover:text-slate-600 font-medium">
-              Remember your password? Sign in
-            </a>
+        {state.error && (
+          <p
+            className="mt-5 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700"
+            role="alert"
+          >
+            {state.error}
           </p>
+        )}
+        {state.success && (
+          <p
+            className="mt-5 rounded-lg bg-emerald-50 px-3 py-3 text-sm text-emerald-800"
+            role="status"
+          >
+            {state.success} Check your inbox and spam folder.
+          </p>
+        )}
+
+        <form action={formAction} className="mt-6 space-y-5">
+          <label
+            htmlFor="email"
+            className="block text-sm font-medium text-slate-700"
+          >
+            Email address
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              maxLength={254}
+              required
+              disabled={isPending}
+              className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-teal-500 focus:bg-white focus:ring-4 focus:ring-teal-500/10 disabled:opacity-60"
+              placeholder="you@example.com"
+            />
+          </label>
+
+          <button
+            type="submit"
+            disabled={isPending}
+            className="w-full rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-slate-900/10 transition hover:bg-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {isPending ? "Sending code..." : "Send reset code"}
+          </button>
         </form>
-      </div>
+
+        <p className="mt-6 text-center text-sm text-slate-600">
+          <Link
+            href="/auth/signin"
+            className="font-semibold text-teal-700 hover:text-teal-800"
+          >
+            Back to sign in
+          </Link>
+        </p>
+      </section>
     </main>
   );
 }

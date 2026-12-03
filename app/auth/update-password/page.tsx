@@ -1,103 +1,107 @@
 "use client";
 
-import { useState } from "react";
+import Link from "next/link";
+import { useActionState } from "react";
 import AmbientBackground from "@/components/shared/ambient-background";
+import { updatePasswordAction } from "@/app/auth/actions";
+import { initialAuthActionState } from "@/lib/auth-action-state";
 
 export default function UpdatePasswordPage() {
-  const [currentPassword, setCurrentPassword] = useState("");
-  const [newPassword, setNewPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
-  const [error, setError] = useState<string | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
-
-  const handleUpdate = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError(null);
-    setIsLoading(true);
-
-    if (newPassword !== confirmPassword) {
-      setError("Passwords don't match");
-      setIsLoading(false);
-      return;
-    }
-
-    // Simulate password update
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    setIsLoading(false);
-  };
+  const [state, formAction, isPending] = useActionState(
+    updatePasswordAction,
+    initialAuthActionState,
+  );
 
   return (
-    <main className="relative isolate flex min-h-dvh items-center justify-center overflow-hidden bg-gradient-to-br from-teal-100 via-sky-50 to-cyan-100 p-4 sm:p-8">
+    <main className="relative isolate flex min-h-dvh items-center justify-center overflow-hidden bg-gradient-to-br from-teal-200 via-sky-100 to-cyan-200 p-4 sm:p-8">
       <AmbientBackground />
-      <div className="relative z-10 w-full max-w-md rounded-2xl border border-white/90 bg-white/85 p-5 shadow-2xl shadow-teal-900/10 backdrop-blur-xl sm:p-8">
-        <h1 className="mb-6 text-center text-2xl font-bold text-slate-900">
-          Update Password
+      <section className="relative z-10 w-full max-w-md rounded-3xl border border-teal-200/90 bg-gradient-to-br from-sky-50/95 via-white/90 to-teal-100/80 p-5 shadow-2xl shadow-teal-900/10 backdrop-blur-xl sm:p-8">
+        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-teal-700">
+          Workspace
+        </p>
+        <h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-900">
+          Choose a new password
         </h1>
+        <p className="mt-2 text-sm leading-6 text-slate-600">
+          Enter a new password for your account.
+        </p>
 
-        {error && (
-          <div className="bg-slate-100 border border-slate-300 rounded-lg p-4 mb-6 text-slate-500">
-            <p className="font-medium">{error}</p>
-          </div>
+        {state.error && (
+          <p
+            className="mt-5 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700"
+            role="alert"
+          >
+            {state.error}
+          </p>
+        )}
+        {state.success && (
+          <p
+            className="mt-5 rounded-lg bg-emerald-50 px-3 py-3 text-sm text-emerald-800"
+            role="status"
+          >
+            {state.success}
+          </p>
         )}
 
-        <form
-          onSubmit={handleUpdate}
-          className="space-y-4"
-        >
-          <div>
-            <label className="block text-sm font-medium text-slate-500 mb-2">
-              Current password
-            </label>
-            <input
-              type="password"
-              value={currentPassword}
-              onChange={(e) => setCurrentPassword(e.target.value)}
-              placeholder="••••••••"
-              className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm shadow-sm focus:ring-slate-200 focus:border-slate-400"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-slate-500 mb-2">
+        {!state.success && (
+          <form action={formAction} className="mt-6 space-y-5">
+            <label
+              htmlFor="password"
+              className="block text-sm font-medium text-slate-700"
+            >
               New password
+              <input
+                id="password"
+                name="password"
+                type="password"
+                autoComplete="new-password"
+                minLength={8}
+                maxLength={128}
+                required
+                disabled={isPending}
+                className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-teal-500 focus:bg-white focus:ring-4 focus:ring-teal-500/10 disabled:opacity-60"
+                placeholder="At least 8 characters"
+              />
             </label>
-            <input
-              type="password"
-              value={newPassword}
-              onChange={(e) => setNewPassword(e.target.value)}
-              placeholder="Enter your new password"
-              className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm shadow-sm focus:ring-slate-200 focus:border-slate-400"
-            />
-          </div>
 
-          <div>
-            <label className="block text-sm font-medium text-slate-500 mb-2">
-              Confirm password
+            <label
+              htmlFor="confirmPassword"
+              className="block text-sm font-medium text-slate-700"
+            >
+              Confirm new password
+              <input
+                id="confirmPassword"
+                name="confirmPassword"
+                type="password"
+                autoComplete="new-password"
+                minLength={8}
+                maxLength={128}
+                required
+                disabled={isPending}
+                className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-teal-500 focus:bg-white focus:ring-4 focus:ring-teal-500/10 disabled:opacity-60"
+                placeholder="Enter the password again"
+              />
             </label>
-            <input
-              type="password"
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              placeholder="Confirm your new password"
-              className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm shadow-sm focus:ring-slate-200 focus:border-slate-400"
-            />
-          </div>
 
-          <button
-            type="submit"
-            className="w-full rounded-lg bg-slate-600 px-6 py-3 text-sm font-medium text-white shadow-sm hover:bg-slate-500 transition-colors"
-            disabled={isLoading}
+            <button
+              type="submit"
+              disabled={isPending}
+              className="w-full rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-slate-900/10 transition hover:bg-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {isPending ? "Updating password..." : "Update password"}
+            </button>
+          </form>
+        )}
+
+        <p className="mt-6 text-center text-sm text-slate-600">
+          <Link
+            href="/auth/signin"
+            className="font-semibold text-teal-700 hover:text-teal-800"
           >
-            {isLoading ? "Updating..." : "Update password"}
-          </button>
-        </form>
-
-        <p className="mt-6 text-center text-slate-400">
-          <a href="/signin" className="text-slate-500 hover:text-slate-600 font-medium">
-            Go back to sign in
-          </a>
+            Back to sign in
+          </Link>
         </p>
-      </div>
+      </section>
     </main>
   );
 }
