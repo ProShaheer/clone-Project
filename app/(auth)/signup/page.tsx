@@ -1,17 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState } from "react";
 import AmbientBackground from "@/components/shared/ambient-background";
-import { signUpAction } from "@/app/auth/actions";
-import { initialAuthActionState } from "@/lib/auth-action-state";
+import AuthIntegrationNotice from "@/app/(auth)/auth-integration-notice";
+import GoogleSignInButton from "@/app/(auth)/google-sign-in-button";
 
 export default function SignUpPage() {
-  const [state, formAction, isPending] = useActionState(
-    signUpAction,
-    initialAuthActionState,
-  );
-
   return (
     <main className="relative isolate flex min-h-dvh items-center justify-center overflow-hidden bg-gradient-to-br from-teal-200 via-sky-100 to-cyan-200 p-4">
       <AmbientBackground />
@@ -24,11 +18,16 @@ export default function SignUpPage() {
             Create your account
           </h1>
           <p className="mt-2 text-sm leading-6 text-slate-600">
-            Sign up with your email. We&apos;ll send a verification link.
+            Enter your details to prepare an account signup.
           </p>
         </div>
 
-        <form action={formAction} className="space-y-5">
+        <AuthIntegrationNotice />
+
+        <form
+          onSubmit={(event) => event.preventDefault()}
+          className="mt-5 space-y-5"
+        >
           <div>
             <label
               htmlFor="name"
@@ -44,7 +43,6 @@ export default function SignUpPage() {
               minLength={2}
               maxLength={80}
               required
-              disabled={isPending}
               className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-teal-500 focus:bg-white focus:ring-4 focus:ring-teal-500/10 disabled:opacity-60"
               placeholder="Your name"
             />
@@ -64,7 +62,6 @@ export default function SignUpPage() {
               autoComplete="email"
               maxLength={254}
               required
-              disabled={isPending}
               className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-teal-500 focus:bg-white focus:ring-4 focus:ring-teal-500/10 disabled:opacity-60"
               placeholder="you@example.com"
             />
@@ -85,34 +82,27 @@ export default function SignUpPage() {
               minLength={8}
               maxLength={128}
               required
-              disabled={isPending}
               className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-teal-500 focus:bg-white focus:ring-4 focus:ring-teal-500/10 disabled:opacity-60"
               placeholder="At least 8 characters"
             />
           </div>
 
-          {state.error && (
-            <p
-              className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700"
-              role="alert"
-            >
-              {state.error}
-            </p>
-          )}
-
           <button
             type="submit"
-            disabled={isPending}
+            disabled
+            title="Connect an authentication provider to enable account creation"
             className="w-full rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-slate-900/10 transition hover:bg-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {isPending ? "Creating account..." : "Create account"}
+            Create account
           </button>
         </form>
+
+        <GoogleSignInButton />
 
         <p className="mt-6 text-center text-sm text-slate-600">
           Already have an account?{" "}
           <Link
-            href="/auth/signin"
+            href="/login"
             className="font-semibold text-teal-700 hover:text-teal-800"
           >
             Sign in

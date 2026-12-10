@@ -15,10 +15,7 @@ function NavigationLinks({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
 
   return navLinks.map((link) => {
-    const isActive =
-      pathname === link.href ||
-      (link.href === "/" && pathname === "/dashboard") ||
-      pathname === `/dashboard${link.href === "/" ? "" : link.href}`;
+    const isActive = pathname === link.href;
 
     return (
       <Link

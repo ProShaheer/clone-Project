@@ -60,11 +60,6 @@ export function saveSessionEmail(email: string): void {
   window.dispatchEvent(new Event(SESSION_EVENT));
 }
 
-export function clearSession(): void {
-  window.sessionStorage.removeItem(SESSION_EMAIL_KEY);
-  window.dispatchEvent(new Event(SESSION_EVENT));
-}
-
 export function getProfileSnapshot(): string | null {
   return typeof window === "undefined"
     ? null

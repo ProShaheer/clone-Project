@@ -4,5 +4,5 @@ export type User = {
   email: string;
   role: "admin" | "member";
   status: "active" | "inactive";
-  joinedAt: string; // Date string (ISO format)
+  joinedAt: string; 
 };

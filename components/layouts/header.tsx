@@ -2,18 +2,12 @@
 
 import Link from "next/link";
 import {
-  useActionState,
-  useEffect,
   useMemo,
-  useRef,
   useState,
   useSyncExternalStore,
 } from "react";
 import { useRouter } from "next/navigation";
-import { signOutAction } from "@/app/auth/actions";
-import { initialAuthActionState } from "@/lib/auth-action-state";
 import {
-  addDashboardNotification,
   getNotificationsSnapshot,
   getServerNotificationsSnapshot,
   markAllNotificationsAsRead,
@@ -55,34 +49,9 @@ export default function Header({
       };
     }
   }, [notificationsSnapshot]);
-  const processedVerificationNotification = useRef(false);
   const unreadCount = notifications.filter(
     (notification) => !notification.read,
   ).length;
-
-  useEffect(() => {
-    if (processedVerificationNotification.current) return;
-
-    const currentUrl = new URL(window.location.href);
-    if (currentUrl.searchParams.get("notification") !== "email-verified") {
-      return;
-    }
-
-    processedVerificationNotification.current = true;
-    try {
-      addDashboardNotification(
-        "email-verified",
-        "Email verified",
-        "Your email address has been verified successfully.",
-      );
-      currentUrl.searchParams.delete("notification");
-      router.replace(
-        `${currentUrl.pathname}${currentUrl.search}${currentUrl.hash}`,
-      );
-    } catch (cause) {
-      console.error("Could not save the email verification notification.", cause);
-    }
-  }, [router]);
 
   function handleMarkAllAsRead() {
     try {
@@ -96,11 +65,6 @@ export default function Header({
       );
     }
   }
-
-  const [signOutState, signOutFormAction, isSigningOut] = useActionState(
-    signOutAction,
-    initialAuthActionState,
-  );
 
   return (
     <header className="flex items-center justify-between gap-3 border-b border-teal-200/70 bg-gradient-to-r from-teal-100/95 via-cyan-100/90 to-sky-100/95 px-3 py-3 shadow-sm shadow-teal-900/5 backdrop-blur-xl sm:px-6 sm:py-4">
@@ -285,20 +249,14 @@ export default function Header({
             <path d="M5.5 20a6.5 6.5 0 0 1 13 0" />
           </svg>
         </Link>
-        <form action={signOutFormAction}>
-          <button
-            type="submit"
-            disabled={isSigningOut}
-            className="min-h-11 shrink-0 rounded-lg bg-slate-900 px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 disabled:cursor-not-allowed disabled:opacity-60 sm:px-4"
-          >
-            {isSigningOut ? "Signing out..." : "Sign out"}
-          </button>
-          {signOutState.error && (
-            <span className="sr-only" role="alert">
-              {signOutState.error}
-            </span>
-          )}
-        </form>
+        <button
+          type="button"
+          disabled
+          title="Connect an authentication provider to enable sign out"
+          className="min-h-11 shrink-0 cursor-not-allowed rounded-lg bg-slate-900 px-3 py-2 text-sm font-semibold text-white opacity-60 sm:px-4"
+        >
+          Sign out
+        </button>
       </div>
     </header>
   );
