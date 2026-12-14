@@ -189,7 +189,7 @@ export default function SettingsPage() {
         </p>
       )}
 
-      <section className="rounded-2xl border border-cyan-200/80 bg-gradient-to-br from-cyan-100/75 via-white/85 to-teal-100/70 p-4 shadow-xl shadow-cyan-900/5 backdrop-blur sm:p-6">
+      <section className="rounded-2xl border border-cyan-200/80 bg-linear-to-br from-cyan-100/75 via-white/85 to-teal-100/70 p-4 shadow-xl shadow-cyan-900/5 backdrop-blur sm:p-6">
         <h3 className="text-lg font-semibold text-slate-900">Account details</h3>
         <p className="mt-1 text-sm text-slate-500">
           These details are saved in this browser.
@@ -232,11 +232,11 @@ export default function SettingsPage() {
         </form>
       </section>
 
-      <section className="rounded-2xl border border-indigo-200/80 bg-gradient-to-br from-indigo-100/70 via-white/85 to-sky-100/75 p-4 shadow-xl shadow-indigo-900/5 backdrop-blur sm:p-6">
+      <section className="rounded-2xl border border-indigo-200/80 bg-linear-to-br from-indigo-100/70 via-white/85 to-sky-100/75 p-4 shadow-xl shadow-indigo-900/5 backdrop-blur sm:p-6">
         <div className="flex items-start gap-4">
           <span
             aria-hidden="true"
-            className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-teal-500 text-white shadow-md shadow-indigo-900/15"
+            className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-indigo-600 to-teal-500 text-white shadow-md shadow-indigo-900/15"
           >
             <svg
               viewBox="0 0 24 24"
@@ -323,7 +323,7 @@ export default function SettingsPage() {
           <div>
             <button
               type="submit"
-              className="rounded-lg bg-gradient-to-r from-teal-700 to-cyan-700 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-teal-900/15 transition hover:-translate-y-0.5 hover:from-teal-800 hover:to-cyan-800 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+              className="rounded-lg bg-linear-to-r from-teal-700 to-cyan-700 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-teal-900/15 transition hover:-translate-y-0.5 hover:from-teal-800 hover:to-cyan-800 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
             >
               Save preferences
             </button>
@@ -341,7 +341,7 @@ export default function SettingsPage() {
             <Link
               key={route.href}
               href={route.href}
-              className="rounded-xl border border-teal-200/80 bg-gradient-to-br from-teal-100/80 via-white/85 to-cyan-100/70 p-4 shadow-sm backdrop-blur transition hover:border-teal-300 hover:from-teal-100 hover:to-cyan-100 hover:shadow-md"
+              className="rounded-xl border border-teal-200/80 bg-linear-to-br from-teal-100/80 via-white/85 to-cyan-100/70 p-4 shadow-sm backdrop-blur transition hover:border-teal-300 hover:from-teal-100 hover:to-cyan-100 hover:shadow-md"
             >
               <span className="font-semibold text-slate-900">{route.label}</span>
               <span className="mt-1 block text-sm text-slate-500">

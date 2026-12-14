@@ -3,11 +3,16 @@ import { tasks as initialTasks } from "@/lib/mock-data/tasks";
 import type { Task } from "@/types/task";
 
 // Temporary in-memory storage
-let tasks: Task[] = [...initialTasks];
+const tasks: Task[] = [...initialTasks];
 
 // Get all tasks
 export function getAllTasks(): Task[] {
   return tasks;
+}
+export function getTaskById(id: number): Task | null {
+  const task = tasks.find((task) => task.id === id);
+
+  return task ?? null;
 }
 
 // Create a new task

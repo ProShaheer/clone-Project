@@ -120,7 +120,7 @@ export default function DashboardPage() {
       </div>
 
 
-      <section className="rounded-2xl border border-sky-200/80 bg-gradient-to-br from-sky-100/90 via-white/85 to-cyan-100/80 p-4 shadow-lg shadow-sky-900/5 backdrop-blur transition-all duration-200 hover:border-sky-300 hover:shadow-xl hover:shadow-sky-900/10 sm:p-6">
+      <section className="rounded-2xl border border-sky-200/80 bg-linear-to-br from-sky-100/90 via-white/85 to-cyan-100/80 p-4 shadow-lg shadow-sky-900/5 backdrop-blur transition-all duration-200 hover:border-sky-300 hover:shadow-xl hover:shadow-sky-900/10 sm:p-6">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
           <h3 className="text-lg font-semibold">
             Recent Tasks
@@ -135,10 +135,10 @@ export default function DashboardPage() {
           {tasks.map((task) => (
             <div
               key={task.id}
-              className="group/recent-task flex min-w-0 items-center justify-between gap-3 rounded-xl border border-transparent border-b pb-4 px-3 py-3 transition-all duration-200 hover:border-teal-100 hover:bg-gradient-to-r hover:from-teal-50/90 hover:via-white/80 hover:to-cyan-50/80 hover:shadow-sm hover:shadow-teal-900/5 last:border-0"
+              className="group/recent-task flex min-w-0 items-center justify-between gap-3 rounded-xl border border-transparent border-b pb-4 px-3 py-3 transition-all duration-200 hover:border-teal-100 hover:bg-linear-to-r hover:from-teal-50/90 hover:via-white/80 hover:to-cyan-50/80 hover:shadow-sm hover:shadow-teal-900/5 last:border-0"
             >
               <div className="min-w-0">
-                <p className="break-words font-medium text-gray-800">
+                <p className="wrap-break-word font-medium text-gray-800">
                   {task.title}
                 </p>
 
@@ -163,7 +163,7 @@ export default function DashboardPage() {
 
 
      
-      <section className="rounded-2xl border border-teal-200/80 bg-gradient-to-br from-emerald-100/80 via-white/85 to-teal-100/75 p-4 shadow-lg shadow-teal-900/5 backdrop-blur sm:p-6">
+      <section className="rounded-2xl border border-teal-200/80 bg-linear-to-br from-emerald-100/80 via-white/85 to-teal-100/75 p-4 shadow-lg shadow-teal-900/5 backdrop-blur sm:p-6">
         <h3 className="mb-5 text-lg font-semibold">
           Task Analytics
         </h3>

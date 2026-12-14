@@ -14,7 +14,7 @@ export default function StatCard({ stat }: StatCardProps) {
     const accentClass = accentClasses[(stat.id - 1) % accentClasses.length];
 
     return (
-        <div className={`rounded-2xl border bg-gradient-to-br ${accentClass} p-4 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md sm:p-5`}>
+        <div className={`rounded-2xl border bg-linear-to-br ${accentClass} p-4 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md sm:p-5`}>
             <p className="text-sm text-gray-500">{stat.title}</p>
             <p className="mt-1 text-2xl text-slate-900">{stat.value}</p>
             <p className="text-sm text-slate-600">{stat.description}</p>

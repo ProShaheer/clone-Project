@@ -52,8 +52,8 @@ export default function DashboardShell({
     <div
       className={`relative isolate flex min-h-dvh overflow-x-clip ${
         theme === "ocean"
-          ? "bg-gradient-to-br from-cyan-200 via-teal-100 to-sky-200"
-          : "bg-gradient-to-br from-slate-100 via-cyan-100 to-teal-200"
+          ? "bg-linear-to-br from-cyan-200 via-teal-100 to-sky-200"
+          : "bg-linear-to-br from-slate-100 via-cyan-100 to-teal-200"
       }`}
     >
       <AmbientBackground />

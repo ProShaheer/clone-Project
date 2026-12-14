@@ -273,7 +273,7 @@ export default function TasksPage() {
         />
       </div>
 
-      <section className="rounded-2xl border border-teal-200/80 bg-gradient-to-br from-teal-100/90 via-white/85 to-cyan-100/80 p-4 shadow-lg shadow-teal-900/5 backdrop-blur transition-all duration-200 hover:border-teal-300 hover:shadow-xl hover:shadow-teal-900/10 sm:p-5">
+      <section className="rounded-2xl border border-teal-200/80 bg-linear-to-br from-teal-100/90 via-white/85 to-cyan-100/80 p-4 shadow-lg shadow-teal-900/5 backdrop-blur transition-all duration-200 hover:border-teal-300 hover:shadow-xl hover:shadow-teal-900/10 sm:p-5">
         <div className="mb-2 flex justify-between text-sm">
           <h3 className="font-medium text-teal-700">Completion Rate</h3>
           <span className={progressTextColor}>
@@ -299,7 +299,7 @@ export default function TasksPage() {
         </p>
       </section>
 
-      <section className="mt-6 rounded-2xl border border-sky-200/80 bg-gradient-to-br from-sky-100/85 via-white/85 to-blue-100/75 p-4 shadow-lg shadow-sky-900/5 backdrop-blur sm:p-5">
+      <section className="mt-6 rounded-2xl border border-sky-200/80 bg-linear-to-br from-sky-100/85 via-white/85 to-blue-100/75 p-4 shadow-lg shadow-sky-900/5 backdrop-blur sm:p-5">
         <h3 className="font-semibold text-slate-600">Create a new task</h3>
         <p className="mt-1 text-sm text-slate-400">
           Add something you want to get done.
@@ -328,7 +328,7 @@ export default function TasksPage() {
         </form>
       </section>
 
-      <section className="rounded-2xl border border-blue-200/80 bg-gradient-to-br from-blue-100/85 via-indigo-50/85 to-violet-100/75 p-4 shadow-lg shadow-blue-900/5 backdrop-blur sm:p-5">
+      <section className="rounded-2xl border border-blue-200/80 bg-linear-to-br from-blue-100/85 via-indigo-50/85 to-violet-100/75 p-4 shadow-lg shadow-blue-900/5 backdrop-blur sm:p-5">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
             <h3 className="text-lg font-semibold text-gray-900">
@@ -376,7 +376,7 @@ export default function TasksPage() {
               {filteredTasks.map((task) => (
                 <li
                   key={task.id}
-                  className="group/task flex flex-wrap items-center gap-3 rounded-xl border border-transparent px-3 py-4 transition-all duration-200 hover:border-teal-100 hover:bg-gradient-to-r hover:from-teal-50/90 hover:via-white/80 hover:to-cyan-50/80 hover:shadow-md hover:shadow-teal-900/5"
+                  className="group/task flex flex-wrap items-center gap-3 rounded-xl border border-transparent px-3 py-4 transition-all duration-200 hover:border-teal-100 hover:bg-linear-to-r hover:from-teal-50/90 hover:via-white/80 hover:to-cyan-50/80 hover:shadow-md hover:shadow-teal-900/5"
                 >
                   <input
                     type="checkbox"
@@ -386,7 +386,7 @@ export default function TasksPage() {
                   />
 
                   <span
-                    className={`min-w-0 flex-1 break-words text-sm ${
+                    className={`min-w-0 flex-1 wrap-break-word text-sm ${
                       task.completed
                         ? "text-gray-400 line-through"
                         : "font-medium text-gray-800"
@@ -426,7 +426,7 @@ export default function TasksPage() {
         </p>
       </section>
 
-      <section className="rounded-2xl border border-rose-200/80 bg-gradient-to-br from-rose-100/75 via-white/85 to-rose-50/80 p-4 shadow-lg shadow-rose-900/5 backdrop-blur sm:p-5">
+      <section className="rounded-2xl border border-rose-200/80 bg-linear-to-br from-rose-100/75 via-white/85 to-rose-50/80 p-4 shadow-lg shadow-rose-900/5 backdrop-blur sm:p-5">
         <div className="flex items-center justify-between gap-3">
           <div>
             <h3 className="text-lg font-semibold text-slate-900">
@@ -453,7 +453,7 @@ export default function TasksPage() {
                 className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center"
               >
                 <div className="min-w-0 flex-1">
-                  <p className="break-words font-medium text-slate-800">
+                  <p className="wrap-break-word font-medium text-slate-800">
                     {task.title}
                   </p>
                   <time
@@ -485,7 +485,7 @@ export default function TasksPage() {
         )}
       </section>
 
-      <section className="rounded-2xl border border-cyan-200/80 bg-gradient-to-br from-cyan-100/80 via-white/85 to-emerald-100/70 p-4 shadow-lg shadow-cyan-900/5 backdrop-blur sm:p-5">
+      <section className="rounded-2xl border border-cyan-200/80 bg-linear-to-br from-cyan-100/80 via-white/85 to-emerald-100/70 p-4 shadow-lg shadow-cyan-900/5 backdrop-blur sm:p-5">
         <div className="flex items-center justify-between gap-3">
           <div>
             <h3 className="text-lg font-semibold text-slate-900">
@@ -511,7 +511,7 @@ export default function TasksPage() {
                 key={item.id}
                 className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between"
               >
-                <p className="min-w-0 break-words text-sm text-slate-700">
+                <p className="min-w-0 wrap-break-word text-sm text-slate-700">
                   <span className="font-semibold">{activityLabels[item.action]}</span>
                   {" "}{item.taskTitle}
                 </p>

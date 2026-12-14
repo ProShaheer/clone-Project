@@ -67,7 +67,7 @@ export default function Header({
   }
 
   return (
-    <header className="flex items-center justify-between gap-3 border-b border-teal-200/70 bg-gradient-to-r from-teal-100/95 via-cyan-100/90 to-sky-100/95 px-3 py-3 shadow-sm shadow-teal-900/5 backdrop-blur-xl sm:px-6 sm:py-4">
+    <header className="flex items-center justify-between gap-3 border-b border-teal-200/70 bg-linear-to-r from-teal-100/95 via-cyan-100/90 to-sky-100/95 px-3 py-3 shadow-sm shadow-teal-900/5 backdrop-blur-xl sm:px-6 sm:py-4">
       <div className="flex min-w-0 items-center gap-3">
         <button
           type="button"
@@ -160,7 +160,7 @@ export default function Header({
               aria-label="Notifications"
               className="absolute right-0 top-full z-50 mt-3 w-80 max-w-[calc(100vw-1.5rem)] overflow-hidden rounded-2xl border border-teal-100 bg-white shadow-xl shadow-slate-900/15"
             >
-              <div className="flex items-center justify-between gap-3 border-b border-teal-100 bg-gradient-to-r from-teal-50 to-sky-50 px-4 py-3">
+              <div className="flex items-center justify-between gap-3 border-b border-teal-100 bg-linear-to-r from-teal-50 to-sky-50 px-4 py-3">
                 <div>
                   <h2 className="font-semibold text-slate-900">
                     Notifications
@@ -212,7 +212,7 @@ export default function Header({
                             />
                           )}
                         </div>
-                        <p className="mt-0.5 break-words text-xs leading-5 text-slate-600">
+                        <p className="mt-0.5 wrap-break-word text-xs leading-5 text-slate-600">
                           {notification.message}
                         </p>
                         <time

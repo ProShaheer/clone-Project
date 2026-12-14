@@ -9,12 +9,12 @@ export default function EmailVerificationForm({
   hasError: boolean;
 }) {
   return (
-    <main className="relative isolate flex min-h-dvh items-center justify-center overflow-hidden bg-gradient-to-br from-teal-200 via-sky-100 to-cyan-200 p-4 sm:p-8">
+    <main className="relative isolate flex min-h-dvh items-center justify-center overflow-hidden bg-linear-to-br from-teal-200 via-sky-100 to-cyan-200 p-4 sm:p-8">
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(45,212,191,0.2),transparent_55%)]"
       />
-      <section className="relative z-10 w-full max-w-md rounded-3xl border border-teal-200/90 bg-gradient-to-br from-sky-50/95 via-white/90 to-teal-100/80 p-5 shadow-2xl shadow-teal-900/10 backdrop-blur-xl sm:p-8">
+      <section className="relative z-10 w-full max-w-md rounded-3xl border border-teal-200/90 bg-linear-to-br from-sky-50/95 via-white/90 to-teal-100/80 p-5 shadow-2xl shadow-teal-900/10 backdrop-blur-xl sm:p-8">
         <p className="text-sm font-semibold uppercase tracking-[0.2em] text-teal-700">
           Workspace
         </p>

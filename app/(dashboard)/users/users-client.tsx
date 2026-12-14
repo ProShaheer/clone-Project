@@ -193,7 +193,7 @@ export default function UsersPage() {
       {editDraft && (
         <form
           onSubmit={handleSave}
-          className="mt-5 grid grid-cols-1 gap-4 rounded-2xl border border-teal-200/80 bg-gradient-to-br from-teal-100/75 via-white/90 to-cyan-100/70 p-4 shadow-lg shadow-teal-900/5 sm:grid-cols-2 sm:p-5 lg:grid-cols-5"
+          className="mt-5 grid grid-cols-1 gap-4 rounded-2xl border border-teal-200/80 bg-linear-to-br from-teal-100/75 via-white/90 to-cyan-100/70 p-4 shadow-lg shadow-teal-900/5 sm:grid-cols-2 sm:p-5 lg:grid-cols-5"
         >
           <h3 className="text-lg font-semibold text-slate-900 sm:col-span-2 lg:col-span-5">
             Edit {editDraft.name}
@@ -278,7 +278,7 @@ export default function UsersPage() {
         </form>
       )}
 
-      <div className="mt-5 rounded-2xl border border-sky-200/80 bg-gradient-to-br from-sky-100/80 via-white/85 to-cyan-100/75 p-4 shadow-lg shadow-sky-900/5 backdrop-blur sm:p-5">
+      <div className="mt-5 rounded-2xl border border-sky-200/80 bg-linear-to-br from-sky-100/80 via-white/85 to-cyan-100/75 p-4 shadow-lg shadow-sky-900/5 backdrop-blur sm:p-5">
         <input
           value={search}
           onChange={(event) => setSearch(event.target.value)}
@@ -288,7 +288,7 @@ export default function UsersPage() {
         />
       </div>
 
-      <section className="mt-8 rounded-2xl border border-teal-200/80 bg-gradient-to-br from-teal-100/70 via-white/85 to-sky-100/75 p-3 shadow-lg shadow-teal-900/5 backdrop-blur sm:p-5">
+      <section className="mt-8 rounded-2xl border border-teal-200/80 bg-linear-to-br from-teal-100/70 via-white/85 to-sky-100/75 p-3 shadow-lg shadow-teal-900/5 backdrop-blur sm:p-5">
         <div className="overflow-x-auto overscroll-x-contain">
           <table className="w-full min-w-[58rem]">
             <thead>
@@ -329,7 +329,7 @@ export default function UsersPage() {
                 filteredUsers.map((user) => (
                   <tr
                     key={user.id}
-                    className="group/edit-row border-b border-gray-100 transition-all duration-200 hover:bg-gradient-to-r hover:from-teal-50/90 hover:via-white/80 hover:to-cyan-50/90 hover:shadow-md hover:shadow-teal-900/5"
+                    className="group/edit-row border-b border-gray-100 transition-all duration-200 hover:bg-linear-to-r hover:from-teal-50/90 hover:via-white/80 hover:to-cyan-50/90 hover:shadow-md hover:shadow-teal-900/5"
                   >
                     <td className="px-6 py-4">
                       <span className="font-medium text-gray-800">
