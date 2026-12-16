@@ -10,7 +10,6 @@ import {
     parseTasksSnapshot,
     subscribeToTasks,
 
-
     getDeletedTasksSnapshot,
     getServerDeletedTasksSnapshot,
     parseDeletedTasksSnapshot,
@@ -20,9 +19,6 @@ import {
     getServerTaskActivitySnapshot,
     parseTaskActivitySnapshot,
     subscribeToTaskActivity,
-
-    saveTaskCollections,
-    createTaskActivity,
 } from "@/lib/task-store";
 
 export default function TaskDetailsClient({
@@ -35,6 +31,7 @@ export default function TaskDetailsClient({
         getTasksSnapshot,
         getServerTasksSnapshot,
     );
+
     const deletedTasksSnapshot = useSyncExternalStore(
         subscribeToDeletedTasks,
         getDeletedTasksSnapshot,
@@ -72,7 +69,22 @@ export default function TaskDetailsClient({
     }, [activitySnapshot]);
 
     const task = tasks.find((item) => item.id === taskId);
+
     const [isEditing, setIsEditing] = useState(false);
+    const [editedTitle, setEditedTitle] = useState("");
+
+    function handleSave() {
+        const updatedTasks = tasks.map((item) =>
+            item.id === taskId
+                ? {
+                    ...item,
+                    title: editedTitle,
+                }
+                : item
+        );
+
+        console.log(updatedTasks);
+    }
 
     if (!task) {
         return (
@@ -107,31 +119,51 @@ export default function TaskDetailsClient({
             {isEditing ? (
                 <div>
                     <h2 className="text-xl font-bold">Edit Task</h2>
-                    <p className="mt-2">Edit form will go here.</p>
+
+                    <label className="mt-4 block">
+                        Task Title
+
+                        <input
+                            type="text"
+                            value={editedTitle}
+                            onChange={(event) =>
+                                setEditedTitle(event.target.value)
+                            }
+                            className="mt-2 w-full rounded-lg border p-3"
+                        />
+                    </label>
+
+                    <button
+                        onClick={handleSave}
+                        className="mt-4 rounded-lg bg-cyan-600 px-4 py-2 text-white"
+                    >
+                        Save Changes
+                    </button>
+                    
                 </div>
             ) : (
                 <div>
                     <h1 className="text-2xl font-bold">{task.title}</h1>
+
                     <p className="mt-2">
                         Status: {task.completed ? "Completed" : "Pending"}
                     </p>
-                    <p className="mt-2">Priority: {task.priority}</p>
+
+                    <p className="mt-2">
+                        Priority: {task.priority}
+                    </p>
 
                     <button
-                        onClick={() => setIsEditing(true)}
+                        onClick={() => {
+                            setEditedTitle(task.title);
+                            setIsEditing(true);
+                        }}
                         className="mt-4 rounded-lg bg-cyan-600 px-4 py-2 text-white"
                     >
                         Edit Task
                     </button>
                 </div>
             )}
-            <p className="mt-2">
-                Status: {task.completed ? "Completed" : "Pending"}
-            </p>
-
-            <p className="mt-2">
-                Priority: {task.priority}
-            </p>
 
             <div className="mt-6">
                 <h2 className="text-xl font-semibold">Recent Activity</h2>
@@ -143,12 +175,19 @@ export default function TaskDetailsClient({
                 ) : (
                     <div className="mt-3 space-y-3">
                         {activity.map((item) => (
-                            <div key={item.id} className="rounded-lg border p-3">
+                            <div
+                                key={item.id}
+                                className="rounded-lg border p-3"
+                            >
                                 <p>{item.taskTitle}</p>
+
                                 <p className="text-sm text-slate-500">
                                     Action: {item.action}
                                 </p>
-                                <p>{new Date(item.timestamp).toLocaleString()}</p>
+
+                                <p>
+                                    {new Date(item.timestamp).toLocaleString()}
+                                </p>
                             </div>
                         ))}
                     </div>

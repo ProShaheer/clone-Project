@@ -19,7 +19,10 @@ export type TaskActivityAction =
   | "reopened"
   | "deleted"
   | "restored"
-  | "permanently-deleted";
+  | "permanently-deleted"
+  | "saveTaskCollections"
+  |  "createTaskActivity"
+  ;
 
 export type TaskActivity = {
   id: string;

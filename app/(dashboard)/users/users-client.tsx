@@ -290,7 +290,7 @@ export default function UsersPage() {
 
       <section className="mt-8 rounded-2xl border border-teal-200/80 bg-linear-to-br from-teal-100/70 via-white/85 to-sky-100/75 p-3 shadow-lg shadow-teal-900/5 backdrop-blur sm:p-5">
         <div className="overflow-x-auto overscroll-x-contain">
-          <table className="w-full min-w-[58rem]">
+          <table className="w-full min-w-232">
             <thead>
               <tr className="border-b border-gray-200">
                 <th className="px-6 py-3 text-left text-sm font-medium text-gray-500">

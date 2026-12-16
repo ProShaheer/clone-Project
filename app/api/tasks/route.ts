@@ -34,6 +34,7 @@ export async function POST(request: Request) {
 
         const { title, priority } = result.data;
         const taskPriority = priority ?? "medium";
+        
         // Validate title
         if (
             typeof title !== "string" ||
