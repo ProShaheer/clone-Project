@@ -14,6 +14,7 @@ export type DeletedTask = Task & {
 
 export type TaskActivityAction =
   | "created"
+  | "updated"
   | "completed"
   | "reopened"
   | "deleted"
@@ -66,6 +67,7 @@ function isTaskActivity(value: unknown): value is TaskActivity {
     typeof value.timestamp === "number" &&
     "action" in value &&
     (value.action === "created" ||
+      value.action === "updated" ||
       value.action === "completed" ||
       value.action === "reopened" ||
       value.action === "deleted" ||
@@ -106,7 +108,7 @@ export function getServerTaskActivitySnapshot(): null {
 
 export function subscribeToTasks(callback: () => void): () => void {
   if (typeof window === "undefined") {
-    return () => {};
+    return () => { };
   }
 
   window.addEventListener("storage", callback);

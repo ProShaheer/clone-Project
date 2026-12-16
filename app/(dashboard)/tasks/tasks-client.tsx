@@ -1,5 +1,5 @@
-
 "use client";
+import Link from "next/link";
 
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { tasks as initialTasks } from "@/lib/mock-data/tasks";
@@ -28,6 +28,7 @@ type Filter = "all" | "pending" | "completed";
 
 const activityLabels: Record<TaskActivityAction, string> = {
   created: "Added",
+  updated: "Updated",
   completed: "Completed",
   reopened: "Reopened",
   deleted: "Moved to recently deleted",
@@ -262,7 +263,7 @@ export default function TasksPage() {
           value={completedCount}
           description="Successfully finished"
           color="text-emerald-700"
-          surface="border-emerald-100 bg-emerald-50/90"   
+          surface="border-emerald-100 bg-emerald-50/90"
         />
         <StatCard
           label="Pending"
@@ -352,11 +353,10 @@ export default function TasksPage() {
             <button
               key={item}
               onClick={() => setFilter(item)}
-              className={`rounded-lg px-4 py-2 text-sm font-medium capitalize transition ${
-                filter === item
-                  ? "bg-blue-600 text-white"
-                  : "bg-gray-100 text-gray-600 hover:bg-gray-200"
-              }`}
+              className={`rounded-lg px-4 py-2 text-sm font-medium capitalize transition ${filter === item
+                ? "bg-blue-600 text-white"
+                : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+                }`}
             >
               {item}
             </button>
@@ -385,22 +385,18 @@ export default function TasksPage() {
                     className="size-4 cursor-pointer accent-blue-600"
                   />
 
-                  <span
-                    className={`min-w-0 flex-1 wrap-break-word text-sm ${
-                      task.completed
-                        ? "text-gray-400 line-through"
-                        : "font-medium text-gray-800"
-                    }`}
+                  <Link
+                    href={`/tasks/${task.id}`}
+                    className="cursor-pointer text-slate-700 font-medium hover:text-cyan-600 hover:underline transition-colors  "
                   >
                     {task.title}
-                  </span>
+                  </Link>
 
                   <span
-                    className={`rounded-full px-3 py-1 text-xs font-semibold transition-all duration-200 group-hover/task:scale-105 group-hover/task:shadow-sm ${
-                      task.completed
-                        ? "bg-emerald-50 text-emerald-700 group-hover/task:bg-emerald-100"
-                        : "bg-amber-50 text-amber-800 group-hover/task:bg-amber-100"
-                    }`}
+                    className={`rounded-full px-3 py-1 text-xs font-semibold transition-all duration-200 group-hover/task:scale-105 group-hover/task:shadow-sm ${task.completed
+                      ? "bg-emerald-50 text-emerald-700 group-hover/task:bg-emerald-100"
+                      : "bg-amber-50 text-amber-800 group-hover/task:bg-amber-100"
+                      }`}
                   >
                     {task.completed ? "Completed" : "Pending"}
                   </span>
@@ -515,6 +511,7 @@ export default function TasksPage() {
                   <span className="font-semibold">{activityLabels[item.action]}</span>
                   {" "}{item.taskTitle}
                 </p>
+
                 <time
                   className="text-xs text-slate-500"
                   dateTime={new Date(item.timestamp).toISOString()}
