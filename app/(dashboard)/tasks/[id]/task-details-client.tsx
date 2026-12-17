@@ -3,8 +3,11 @@
 
 import Link from "next/link";
 import { useMemo, useState, useSyncExternalStore } from "react";
+import type { Task } from "@/types/task";
 
 import {
+    saveTaskCollections,
+    createTaskActivity,
     getTasksSnapshot,
     getServerTasksSnapshot,
     parseTasksSnapshot,
@@ -19,6 +22,7 @@ import {
     getServerTaskActivitySnapshot,
     parseTaskActivitySnapshot,
     subscribeToTaskActivity,
+
 } from "@/lib/task-store";
 
 export default function TaskDetailsClient({
@@ -72,18 +76,58 @@ export default function TaskDetailsClient({
 
     const [isEditing, setIsEditing] = useState(false);
     const [editedTitle, setEditedTitle] = useState("");
+    const [editedPriority, setEditedPriority] =
+        useState<Task["priority"]>("medium");
+    const [saveError, setSaveError] = useState<string | null>(null);
 
     function handleSave() {
+        const title = editedTitle.trim();
+
+        if (!task || !title) {
+            setSaveError(
+                !task
+                    ? "This task no longer exists."
+                    : "Task title cannot be empty.",
+            );
+            return;
+        }
+
         const updatedTasks = tasks.map((item) =>
             item.id === taskId
                 ? {
                     ...item,
-                    title: editedTitle,
+                    title,
+                    priority: editedPriority,
                 }
                 : item
         );
 
-        console.log(updatedTasks);
+        const updatedActivity = createTaskActivity(
+            activity,
+            title,
+            "updated",
+        );
+
+        try {
+            saveTaskCollections(
+                updatedTasks,
+                deletedTasks,
+                updatedActivity,
+            );
+            setSaveError(null);
+            setIsEditing(false);
+        } catch (cause) {
+            setSaveError(
+                cause instanceof Error
+                    ? cause.message
+                    : "Could not save task changes.",
+            );
+        }
+    }
+
+    function handleCancel() {
+        setSaveError(null);
+        setIsEditing(false);
     }
 
     if (!task) {
@@ -126,20 +170,57 @@ export default function TaskDetailsClient({
                         <input
                             type="text"
                             value={editedTitle}
-                            onChange={(event) =>
-                                setEditedTitle(event.target.value)
-                            }
+                            onChange={(event) => {
+                                setEditedTitle(event.target.value);
+                                setSaveError(null);
+                            }}
                             className="mt-2 w-full rounded-lg border p-3"
                         />
                     </label>
 
-                    <button
-                        onClick={handleSave}
-                        className="mt-4 rounded-lg bg-cyan-600 px-4 py-2 text-white"
-                    >
-                        Save Changes
-                    </button>
-                    
+                    <label className="mt-4 block">
+                        Task Priority
+
+                        <select
+                            value={editedPriority}
+                            onChange={(event) =>
+                                setEditedPriority(
+                                    event.target.value as Task["priority"],
+                                )
+                            }
+                            className="mt-2 w-full rounded-lg border p-3"
+                        >
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </label>
+
+                    {saveError && (
+                        <p
+                            className="mt-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700"
+                            role="alert"
+                        >
+                            {saveError}
+                        </p>
+                    )}
+
+                    <div className="mt-4 flex gap-3">
+                        <button
+                            onClick={handleSave}
+                            className="rounded-lg bg-cyan-600 px-4 py-2 text-white"
+                        >
+                            Save Changes
+                        </button>
+
+                        <button
+                            onClick={handleCancel}
+                            className="rounded-lg border border-slate-300 px-4 py-2 text-slate-700"
+                        >
+                            Cancel
+                        </button>
+                    </div>
+
                 </div>
             ) : (
                 <div>
@@ -156,6 +237,8 @@ export default function TaskDetailsClient({
                     <button
                         onClick={() => {
                             setEditedTitle(task.title);
+                            setEditedPriority(task.priority);
+                            setSaveError(null);
                             setIsEditing(true);
                         }}
                         className="mt-4 rounded-lg bg-cyan-600 px-4 py-2 text-white"

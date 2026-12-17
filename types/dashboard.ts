@@ -1,4 +1,3 @@
-
 export type DashboardStat = {
   id: number;
   title: string;
